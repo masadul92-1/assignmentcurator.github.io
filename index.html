@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Assignment Curator – Better Grades, Better Future</title>
+<meta name="description" content="Assignment Curator offers expert assignment writing, dissertation, thesis, white papers, PPT and more for all subjects. Get 30% off your first order!" />
+<meta name="keywords" content="assignment writing service, dissertation help, thesis writing, essay help, academic writing, assignment curator" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --gold: #c9973a;
+    --gold-light: #e8b554;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --light-gray: #f3f4f6;
+    --border: #e5e7eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 4px 24px rgba(15,31,61,0.10);
+    --shadow-lg: 0 8px 48px rgba(15,31,61,0.16);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,31,61,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    border-bottom: 1px solid rgba(201,151,58,0.2);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.78);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    color: var(--navy);
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1e3a6e 100%);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9973a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 680px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,151,58,0.15);
+    border: 1px solid rgba(201,151,58,0.35);
+    color: var(--gold-light);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 2.2rem;
+    max-width: 520px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,151,58,0.1); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+  /* DISCOUNT BANNER */
+  .discount-banner {
+    background: linear-gradient(90deg, var(--gold) 0%, #e8b554 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+    padding: 1rem 5%;
+    text-align: center;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--navy); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--gray); font-size: 1rem; max-width: 540px; }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .service-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+    border-color: var(--gold);
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+  .service-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.88rem; color: var(--gray); }
+
+  /* OFFERS */
+  .offers { background: var(--navy); }
+  .offers .section-title { color: var(--white); }
+  .offers .section-label { color: var(--gold-light); }
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .offer-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,151,58,0.25);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .offer-card:hover { background: rgba(201,151,58,0.08); }
+  .offer-pct {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem; color: var(--gold-light); line-height: 1;
+  }
+  .offer-card h3 { color: var(--white); font-size: 1.05rem; margin: 0.6rem 0 0.4rem; }
+  .offer-card p { color: rgba(255,255,255,0.58); font-size: 0.88rem; }
+
+  /* ESTIMATE */
+  .estimate { background: var(--light-gray); }
+  .estimate-form {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-top: 2.5rem;
+    box-shadow: var(--shadow);
+    max-width: 700px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .form-group label {
+    font-size: 0.85rem; font-weight: 600; color: var(--navy);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+  .estimate-result {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-top: 1.5rem;
+    display: none;
+  }
+  .estimate-result h3 { color: var(--gold-light); font-family: 'DM Serif Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .estimate-result p { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+  .est-price { font-size: 2.2rem; font-family: 'DM Serif Display', serif; color: var(--gold-light); }
+
+  /* ORDER SECTION */
+  .order-section { background: var(--white); }
+  .order-form {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-top: 2.5rem;
+    box-shadow: var(--shadow);
+    max-width: 780px;
+  }
+  .referral-box {
+    background: rgba(201,151,58,0.08);
+    border: 1.5px dashed var(--gold);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: flex-start; gap: 0.8rem;
+  }
+  .referral-box .r-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .referral-box p { font-size: 0.88rem; color: var(--navy); }
+  .referral-box strong { color: var(--gold); }
+  #discount-badge {
+    display: none;
+    background: var(--success);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    width: fit-content;
+  }
+  .price-summary {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    color: var(--white);
+  }
+  .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-size: 0.9rem; }
+  .price-row.total { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.8rem; margin-top: 0.5rem; font-weight: 700; font-size: 1.1rem; }
+  .price-row .val { color: var(--gold-light); }
+  .price-row.total .val { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+  #paypal-button-container { margin-top: 1rem; }
+  .order-success {
+    display: none;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .order-success h3 { color: var(--success); font-family: 'DM Serif Display', serif; margin-bottom: 0.5rem; }
+  .order-success p { font-size: 0.9rem; color: #166534; }
+  .referral-share {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    display: none;
+  }
+  .referral-share p { color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-bottom: 0.5rem; }
+  .ref-link-row { display: flex; gap: 0.5rem; }
+  .ref-link-row input {
+    flex: 1; padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 7px;
+    background: rgba(255,255,255,0.08);
+    color: var(--white); font-size: 0.88rem;
+    outline: none;
+  }
+  .copy-btn {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 0.55rem 1rem;
+    border-radius: 7px; font-weight: 700;
+    cursor: pointer; font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .copy-btn:hover { background: var(--gold-light); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--navy); }
+  .how .section-title { color: var(--white); }
+  .how .section-label { color: var(--gold-light); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+    counter-reset: step;
+  }
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(201,151,58,0.15);
+    counter-increment: step;
+    position: relative;
+  }
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    color: rgba(201,151,58,0.2);
+    position: absolute; top: 1rem; left: 50%; transform: translateX(-50%);
+  }
+  .step-icon { font-size: 2rem; margin: 2.2rem 0 1rem; }
+  .step h3 { color: var(--white); font-size: 1rem; margin-bottom: 0.4rem; }
+  .step p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+  /* FOOTER */
+  footer {
+    background: #070f1e;
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 5%;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  footer .footer-logo span { color: var(--gold); }
+  footer .footer-tagline { color: rgba(255,255,255,0.35); margin-bottom: 1.5rem; font-size: 0.88rem; }
+  footer .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  footer .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--navy); color: var(--white);
+    padding: 0.9rem 1.5rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    border-left: 4px solid var(--gold);
+    transform: translateX(120%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 9999;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .nav-links { display: none; }
+    .estimate-form, .order-form { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Assignment<span>Curator</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#estimate">Get Estimate</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#order" class="nav-cta">Place Order</a></li>
+  </ul>
+</nav>
+
+<!-- DISCOUNT BANNER -->
+<div class="discount-banner">
+  🎉 First-Time Order? Get <strong>30% OFF</strong> automatically! &nbsp;|&nbsp; Refer a friend &amp; both of you save 30% 🎓
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Trusted Academic Writing Service</div>
+    <h1>Better Grades,<br /><em>Better Future</em></h1>
+    <p>Expert assignment writing, dissertations, thesis, white papers, PPTs and more — for all subjects and all levels. Delivered on time, every time.</p>
+    <div class="hero-btns">
+      <a href="#order" class="btn-primary">Place Your Order →</a>
+      <a href="#estimate" class="btn-outline">Get Free Estimate</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Orders Completed</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">On-Time Delivery</div></div>
+      <div class="stat"><div class="stat-num">30%</div><div class="stat-label">First-Order Discount</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Academic Writing for Every Need</h2>
+  <p class="section-sub">From quick assignments to full dissertations — we cover every subject and academic level.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <h3>Assignment Writing</h3>
+      <p>Comprehensive, well-researched assignments for any subject and academic level.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📖</div>
+      <h3>Dissertation</h3>
+      <p>End-to-end dissertation support — proposal, chapters, analysis, conclusion.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>Thesis Writing</h3>
+      <p>Rigorous, original thesis documents crafted to meet university standards.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📄</div>
+      <h3>White Papers</h3>
+      <p>Professional white papers combining research depth with clear communication.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Presentations (PPT)</h3>
+      <p>Polished, visually compelling PowerPoint presentations on any topic.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✏️</div>
+      <h3>Assignment Help</h3>
+      <p>Guidance and assistance to help you understand and complete your work.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Research Papers</h3>
+      <p>In-depth research papers with proper citations, methodology and analysis.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📚</div>
+      <h3>All Other Subjects</h3>
+      <p>Business, law, nursing, engineering, arts, social sciences — we cover them all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="offers" id="offers">
+  <div class="section-label">Savings & Rewards</div>
+  <h2 class="section-title">Great Deals for Every Student</h2>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-pct">30%</div>
+      <h3>First-Time Discount</h3>
+      <p>Place your first order and get 30% off automatically. No promo code needed — applied at checkout.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-pct">30%</div>
+      <h3>Referral Bonus</h3>
+      <p>Share your referral link. When your friend places an order, they get 30% off — and so do you on your next order.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-pct">100%</div>
+      <h3>Satisfaction Guaranteed</h3>
+      <p>Free revisions until you're happy. We're committed to delivering quality that meets your expectations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="estimate" id="estimate">
+  <div class="section-label">Free Estimate</div>
+  <h2 class="section-title">Get an Instant Price Estimate</h2>
+  <p class="section-sub">Fill in your task details below and we'll calculate an estimated cost in seconds — no obligation.</p>
+  <div class="estimate-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Task Type</label>
+        <select id="est-type">
+          <option value="">Select type...</option>
+          <option value="assignment">Assignment</option>
+          <option value="dissertation">Dissertation</option>
+          <option value="thesis">Thesis</option>
+          <option value="whitepaper">White Paper</option>
+          <option value="ppt">Presentation (PPT)</option>
+          <option value="research">Research Paper</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Academic Level</label>
+        <select id="est-level">
+          <option value="">Select level...</option>
+          <option value="highschool">High School</option>
+          <option value="undergrad">Undergraduate</option>
+          <option value="postgrad">Postgraduate</option>
+          <option value="phd">PhD</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Number of Pages / Slides</label>
+        <input type="number" id="est-pages" placeholder="e.g. 5" min="1" max="500" />
+      </div>
+      <div class="form-group">
+        <label>Deadline</label>
+        <select id="est-deadline">
+          <option value="">Select deadline...</option>
+          <option value="urgent">Within 24 hours</option>
+          <option value="short">2–3 days</option>
+          <option value="medium">4–7 days</option>
+          <option value="long">1–2 weeks</option>
+          <option value="relaxed">More than 2 weeks</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Subject Area</label>
+      <input type="text" id="est-subject" placeholder="e.g. Business Management, Nursing, Computer Science..." />
+    </div>
+    <button class="btn-primary" onclick="calculateEstimate()" style="width:100%;">Calculate Estimate →</button>
+    <div class="estimate-result" id="estimate-result">
+      <h3>Your Estimated Price</h3>
+      <div class="est-price" id="est-price-val">$0.00</div>
+      <p id="est-breakdown"></p>
+      <p style="margin-top:0.8rem; color:rgba(255,255,255,0.5); font-size:0.8rem;">* Final price confirmed after reviewing your brief. First-time users get 30% off!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <div class="section-label">Place Your Order</div>
+  <h2 class="section-title">Ready to Get Started?</h2>
+  <p class="section-sub">Complete the form below and pay securely via PayPal. We'll get working on your task immediately.</p>
+
+  <div class="order-form">
+    <!-- Referral Box -->
+    <div class="referral-box">
+      <div class="r-icon">🔗</div>
+      <div>
+        <p><strong>Have a referral code?</strong> Enter it below to get 30% off your order. Your friend also earns a bonus on their next order!</p>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="ord-name" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="ord-email" placeholder="your@email.com" required />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="ord-phone" placeholder="+1 234 567 8900" required />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number</label>
+        <input type="tel" id="ord-whatsapp" placeholder="Same or different number" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Task Type *</label>
+        <select id="ord-type" onchange="updateOrderPrice()">
+          <option value="">Select type...</option>
+          <option value="assignment">Assignment</option>
+          <option value="dissertation">Dissertation</option>
+          <option value="thesis">Thesis</option>
+          <option value="whitepaper">White Paper</option>
+          <option value="ppt">Presentation (PPT)</option>
+          <option value="research">Research Paper</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Academic Level *</label>
+        <select id="ord-level" onchange="updateOrderPrice()">
+          <option value="">Select level...</option>
+          <option value="highschool">High School</option>
+          <option value="undergrad">Undergraduate</option>
+          <option value="postgrad">Postgraduate</option>
+          <option value="phd">PhD</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Number of Pages / Slides *</label>
+        <input type="number" id="ord-pages" placeholder="e.g. 5" min="1" oninput="updateOrderPrice()" />
+      </div>
+      <div class="form-group">
+        <label>Deadline *</label>
+        <select id="ord-deadline" onchange="updateOrderPrice()">
+          <option value="">Select deadline...</option>
+          <option value="urgent">Within 24 hours</option>
+          <option value="short">2–3 days</option>
+          <option value="medium">4–7 days</option>
+          <option value="long">1–2 weeks</option>
+          <option value="relaxed">More than 2 weeks</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Subject / Topic *</label>
+      <input type="text" id="ord-subject" placeholder="e.g. Marketing strategy, Quantum physics..." />
+    </div>
+    <div class="form-group">
+      <label>Task Description / Instructions *</label>
+      <textarea id="ord-desc" rows="4" placeholder="Paste your assignment brief, rubric, or describe what you need in detail..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Referral Code (optional)</label>
+      <input type="text" id="ord-referral" placeholder="e.g. REF-JOHN123" oninput="applyReferral()" />
+      <div id="discount-badge">✓ Referral discount applied — 30% OFF!</div>
+    </div>
+
+    <!-- Price Summary -->
+    <div class="price-summary" id="price-summary" style="display:none;">
+      <div class="price-row"><span>Base Price</span><span class="val" id="ps-base">$0.00</span></div>
+      <div class="price-row" id="ps-discount-row" style="display:none;"><span>Discount (30%)</span><span class="val" id="ps-discount" style="color:#4ade80;">-$0.00</span></div>
+      <div class="price-row total"><span>Total Due</span><span class="val" id="ps-total">$0.00</span></div>
+    </div>
+
+    <div id="paypal-button-container"></div>
+
+    <div class="order-success" id="order-success">
+      <h3>🎉 Order Placed Successfully!</h3>
+      <p>Thank you! We've received your order and payment. Our team will contact you within 1 hour at the email and phone you provided.</p>
+      <div class="referral-share" id="referral-share" style="display:block; margin-top:1rem;">
+        <p>📢 Share your referral link — your friend gets 30% off and you earn a bonus on your next order!</p>
+        <div class="ref-link-row">
+          <input type="text" id="ref-link-input" readonly />
+          <button class="copy-btn" onclick="copyReferral()">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label" style="text-align:center;">Simple Process</div>
+  <h2 class="section-title" style="text-align:center;">How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">📋</div>
+      <h3>1. Fill the Form</h3>
+      <p>Provide your task details, deadline, and contact information.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">💳</div>
+      <h3>2. Pay Securely</h3>
+      <p>Complete your payment via PayPal — safe, fast, and protected.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">✍️</div>
+      <h3>3. We Get to Work</h3>
+      <p>Our expert writers start on your task immediately after confirmation.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📬</div>
+      <h3>4. Receive & Review</h3>
+      <p>Get your completed work delivered to your email. Request revisions if needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Assignment<span>Curator</span></div>
+  <div class="footer-tagline">Better Grades, Better Future</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#estimate">Estimate</a>
+    <a href="#offers">Offers</a>
+    <a href="#order">Order Now</a>
+  </div>
+  <p>© 2025 Assignment Curator. All rights reserved. Academic support for students worldwide.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── Pricing Config ──────────────────────────────────────────────
+  const BASE_PRICE_PAGE = { assignment: 12, dissertation: 18, thesis: 18, whitepaper: 15, ppt: 8, research: 14, other: 12 };
+  const LEVEL_MULT = { highschool: 1.0, undergrad: 1.2, postgrad: 1.5, phd: 1.9 };
+  const DEADLINE_MULT = { urgent: 2.0, short: 1.5, medium: 1.2, long: 1.0, relaxed: 0.9 };
+
+  let isFirstTime = true; // In production, check via backend/localStorage
+  let referralApplied = false;
+  let currentTotal = 0;
+
+  // Check if first time user
+  if (localStorage.getItem('ac_ordered')) { isFirstTime = false; }
+
+  // ── Estimate Calculator ─────────────────────────────────────────
+  function calculateEstimate() {
+    const type = document.getElementById('est-type').value;
+    const level = document.getElementById('est-level').value;
+    const pages = parseInt(document.getElementById('est-pages').value) || 0;
+    const deadline = document.getElementById('est-deadline').value;
+
+    if (!type || !level || !pages || !deadline) { showToast('Please fill all estimate fields.'); return; }
+
+    const base = (BASE_PRICE_PAGE[type] || 12) * (LEVEL_MULT[level] || 1) * (DEADLINE_MULT[deadline] || 1) * pages;
+    const discount = isFirstTime ? base * 0.3 : 0;
+    const final = base - discount;
+
+    const result = document.getElementById('estimate-result');
+    document.getElementById('est-price-val').textContent = '$' + final.toFixed(2);
+    document.getElementById('est-breakdown').textContent =
+      `${pages} page(s) × $${(base/pages).toFixed(2)}/page` + (discount > 0 ? ` — includes your 30% first-order discount!` : '');
+    result.style.display = 'block';
+  }
+
+  // ── Order Price ─────────────────────────────────────────────────
+  function updateOrderPrice() {
+    const type = document.getElementById('ord-type').value;
+    const level = document.getElementById('ord-level').value;
+    const pages = parseInt(document.getElementById('ord-pages').value) || 0;
+    const deadline = document.getElementById('ord-deadline').value;
+
+    if (!type || !level || !pages || !deadline) { document.getElementById('price-summary').style.display='none'; return; }
+
+    const base = (BASE_PRICE_PAGE[type] || 12) * (LEVEL_MULT[level] || 1) * (DEADLINE_MULT[deadline] || 1) * pages;
+    const discountPct = (isFirstTime || referralApplied) ? 0.30 : 0;
+    const discountAmt = base * discountPct;
+    const total = base - discountAmt;
+    currentTotal = total;
+
+    document.getElementById('ps-base').textContent = '$' + base.toFixed(2);
+    document.getElementById('ps-total').textContent = '$' + total.toFixed(2);
+
+    const discRow = document.getElementById('ps-discount-row');
+    if (discountAmt > 0) {
+      discRow.style.display = 'flex';
+      document.getElementById('ps-discount').textContent = '-$' + discountAmt.toFixed(2);
+    } else { discRow.style.display = 'none'; }
+
+    document.getElementById('price-summary').style.display = 'block';
+    renderPayPal(total.toFixed(2));
+  }
+
+  // ── Referral ────────────────────────────────────────────────────
+  function applyReferral() {
+    const code = document.getElementById('ord-referral').value.trim().toUpperCase();
+    const badge = document.getElementById('discount-badge');
+    if (code.startsWith('REF-') && code.length > 5) {
+      referralApplied = true;
+      badge.style.display = 'block';
+      showToast('🎉 Referral code accepted! 30% discount applied.');
+    } else {
+      referralApplied = false;
+      badge.style.display = 'none';
+    }
+    updateOrderPrice();
+  }
+
+  // ── Referral Link ───────────────────────────────────────────────
+  function generateRefCode(name) {
+    return 'REF-' + name.replace(/\s+/g,'').toUpperCase().substring(0,6) + Math.floor(Math.random()*900+100);
+  }
+
+  function copyReferral() {
+    const inp = document.getElementById('ref-link-input');
+    inp.select(); document.execCommand('copy');
+    showToast('✅ Referral link copied!');
+  }
+
+  // ── PayPal Integration ──────────────────────────────────────────
+  let paypalRendered = false;
+  let paypalActions = null;
+
+  function renderPayPal(amount) {
+    const container = document.getElementById('paypal-button-container');
+    container.innerHTML = '';
+    paypalRendered = false;
+
+    if (parseFloat(amount) <= 0) return;
+
+    paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
+      createOrder: function(data, actions) {
+        if (!validateOrderForm()) return;
+        return actions.order.create({
+          purchase_units: [{
+            description: 'Assignment Curator – Academic Writing Service',
+            amount: { value: amount, currency_code: 'USD' }
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          onPaymentSuccess(details);
+        });
+      },
+      onError: function(err) {
+        showToast('❌ Payment failed. Please try again.');
+        console.error(err);
+      }
+    }).render('#paypal-button-container');
+  }
+
+  function validateOrderForm() {
+    const name  = document.getElementById('ord-name').value.trim();
+    const email = document.getElementById('ord-email').value.trim();
+    const phone = document.getElementById('ord-phone').value.trim();
+    const type  = document.getElementById('ord-type').value;
+    const pages = document.getElementById('ord-pages').value;
+    const deadline = document.getElementById('ord-deadline').value;
+    const desc  = document.getElementById('ord-desc').value.trim();
+
+    if (!name || !email || !phone || !type || !pages || !deadline || !desc) {
+      showToast('⚠️ Please fill all required fields before paying.');
+      return false;
+    }
+    return true;
+  }
+
+  function onPaymentSuccess(details) {
+    localStorage.setItem('ac_ordered', '1');
+    const name = document.getElementById('ord-name').value.trim();
+    const refCode = generateRefCode(name);
+    const refLink = window.location.href.split('#')[0] + '?ref=' + refCode;
+
+    document.getElementById('ref-link-input').value = refLink;
+    document.getElementById('referral-share').style.display = 'block';
+    document.getElementById('order-success').style.display = 'block';
+    document.getElementById('paypal-button-container').style.display = 'none';
+    document.getElementById('price-summary').style.display = 'none';
+    showToast('🎉 Payment successful! Order confirmed.');
+    document.getElementById('order-success').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Pre-fill referral from URL ──────────────────────────────────
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const ref = params.get('ref');
+    if (ref) {
+      document.getElementById('ord-referral').value = ref;
+      applyReferral();
+    }
+  })();
+
+  // ── Toast ───────────────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
